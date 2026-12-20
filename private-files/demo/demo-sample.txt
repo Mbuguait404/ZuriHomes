@@ -1,0 +1,5 @@
+DEMO FILE: NOT A REAL ARCHITECTURAL DRAWING.
+
+This file exists only to exercise the secure download flow during development.
+Real drawing packages (PDF/DWG/ZIP) must be supplied by the client or a qualified
+architectural professional and placed under private-files/<plan>/ (never in /public).

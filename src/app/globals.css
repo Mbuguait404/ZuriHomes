@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   BRAND TOKENS: Contemporary Architectural Elegance
+   Change here, and everything follows.
+   Contrast notes (measured against the surface they are used on):
+   - ink on ivory ................ 13.9:1
+   - ink-muted on ivory .......... 5.6:1  (body secondary text)
+   - forest on ivory ............. 8.7:1  (brand accent: labels, links, icons)
+   - forest on ivory-deep ........ 7.9:1
+   - sage on charcoal ............ 7.1:1  (brand accent on dark surfaces)
+   - stone on charcoal ........... 7.0:1  (secondary text on dark)
+   Terracotta (3.6:1 on ivory) is retained as a token for large decorative
+   use and placeholder artwork only; the client asked for green.
+------------------------------------------------------------------- */
+@theme {
+  --color-charcoal: #222725;
+  --color-charcoal-soft: #2d3431;
+  --color-ink: #222725;
+  --color-ink-muted: #5c615e;
+  --color-ivory: #f5f2eb;
+  --color-ivory-deep: #ece7dc;
+  --color-terracotta: #a66e50;
+  --color-terracotta-deep: #8a5638;
+  --color-forest: #2f4a3c;
+  --color-sage: #9db8a5;
+  --color-stone: #b9b6ac;
+  --color-stone-soft: #d9d5ca;
+  --color-white: #ffffff;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --tracking-label: 0.16em;
+  --tracking-display: -0.02em;
+
+  /* Breakpoints (mobile-first) */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  /* Radii: architecture is square */
+  --radius-none: 0;
+  --radius-sm: 2px;
+
+  /* Shadow: almost none; hairlines do the work */
+  --shadow-lift: 0 18px 40px -24px rgb(34 39 37 / 0.35);
+
+  /* Motion */
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 700ms;
+}
+
+:root {
+  --gutter: 1.25rem;
+  --header-h: 4.5rem;
+}
+@media (min-width: 48rem) {
+  :root { --gutter: 2.5rem; }
+}
+@media (min-width: 64rem) {
+  :root { --gutter: 4rem; --header-h: 5.25rem; }
+}
+
+html {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--color-forest); color: var(--color-white); }
+
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible { outline-color: var(--color-sage); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Layout primitives ---------- */
+.container-arch {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Type primitives ---------- */
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: var(--tracking-display);
+  line-height: 0.98;
+  font-optical-sizing: auto;
+}
+.display em { font-style: italic; font-weight: 300; }
+.tabular { font-variant-numeric: tabular-nums lining-nums; }
+
+.hairline { border-color: color-mix(in srgb, currentColor 22%, transparent); }
+
+/* Link underline that draws in */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 500ms var(--ease-arch);
+}
+.link-draw:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+/* Hide scrollbar utility for horizontal strips */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Above-the-fold entrance: pure CSS so content is visible before JavaScript loads. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 800ms var(--ease-arch) both; animation-delay: var(--rise-delay, 0s); }
